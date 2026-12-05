@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>igd95 · сдача, занятие 8</title>
+<style>
+  /* Палитра как у сайта: кремовый фон, терракотовые акценты. */
+  :root {
+    --bg: #faf5ec; --card: #fffdf8; --fg: #2b2420; --dim: #75685c; --line: #eadfce;
+    --accent: #b5532f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1714; --card: #26201b; --fg: #f3ebe1; --dim: #b3a596; --line: #3d3229;
+      --accent: #e08a63;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg); color: var(--fg); overflow: hidden;
+    font: 18px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; color: var(--accent); }
+  h1 { font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.15; margin: 0; }
+  h2 { font-size: clamp(1.5rem, 5vw, 2.4rem); line-height: 1.2; margin: 0 0 1rem; }
+  a { color: var(--accent); font-size: clamp(1.1rem, 4vw, 1.6rem); overflow-wrap: anywhere; }
+  code { font-size: .85em; background: var(--line); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  ol { padding-left: 1.4rem; margin: 0; }
+  li { margin-bottom: .5rem; }
+  p { margin: 0 0 .8rem; }
+
+  /* Слайд — весь экран, показан только текущий */
+  .slide {
+    display: none; height: 100vh; height: 100dvh;
+    padding: 24px 20px 80px; overflow-y: auto;
+  }
+  .slide.active { display: flex; }
+  .box { margin: auto; max-width: 44rem; width: 100%; }
+  .title { text-align: center; }
+  .file { color: var(--dim); font-size: .9rem; margin-bottom: 1rem; }
+  blockquote {
+    margin: 0; padding: 14px 18px; background: var(--card);
+    border-left: 4px solid var(--accent); border-radius: 8px;
+  }
+
+  /* Нижняя панель: кнопки и номер слайда */
+  nav {
+    position: fixed; left: 0; right: 0; bottom: 0; padding: 12px;
+    display: flex; justify-content: center; align-items: center; gap: 16px;
+    background: var(--bg); border-top: 1px solid var(--line);
+  }
+  nav button {
+    font: inherit; font-size: 1.3rem; width: 48px; height: 40px; cursor: pointer;
+    color: var(--card); background: var(--accent); border: none; border-radius: 8px;
+  }
+  nav button:disabled { opacity: .35; cursor: default; }
+  #num { min-width: 4em; text-align: center; color: var(--dim); }
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <div class="box title">
+    <h1>igd95 · сдача, занятие 8</h1>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="box">
+    <h2>Сайт</h2>
+    <p><a href="https://igd95.github.io/arbuz2/">https://igd95.github.io/arbuz2/</a></p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="box">
+    <h2>Репозиторий</h2>
+    <p><a href="https://github.com/igd95/arbuz2">https://github.com/igd95/arbuz2</a></p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="box">
+    <h2>Задание 1</h2>
+    <p class="file">из файла zadanie-1.md</p>
+    <blockquote>
+      <p><b>Хочу:</b> страницу, где видены блюда которые я умею готовить.</p>
+      <p><b>Предикаты:</b></p>
+      <ol>
+        <li>На стрнице должно быть деление на кухни (например итальянская, белорусская). Это должно быть строкой при нажатии н которую бужет открываться список блюд. Нужно минимум 5 кухонь. В каждой кухне минимум 4 блюда.</li>
+        <li>При нажатии на блюдо там должен появляться его рецепт, должны быть ингридиенты и шаги по приготовлению.</li>
+        <li>Страница читается на телефоне: текст не уезжает за край.</li>
+      </ol>
+    </blockquote>
+    <p class="file" style="margin-top: 1rem">из файла zapis-1.md: все три предиката — ДА, принял.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="box">
+    <h2>Задание 2</h2>
+    <p class="file">из файла zadanie-2.md</p>
+    <blockquote>
+      <p><b>Хочу:</b> страницу, где видены блюда которые я умею готовить.</p>
+      <p><b>Предикаты</b> (1–3 — те же, что в задании 1):</p>
+      <ol start="4">
+        <li>Рядом с названиями блюд должны быть найденные картинки этих блюд. Размер не шире названия блюда.</li>
+        <li>После названия должен быть красный крестик, при нажати на который он становиться зелёной галочкой.</li>
+        <li>Галочка должна не менятся на крестик после обновления страницы.</li>
+      </ol>
+    </blockquote>
+    <p class="file" style="margin-top: 1rem">из файла zapis-2.md: все шесть предикатов — ДА, принял.</p>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="box">
+    <h2>Задание 4</h2>
+    <p class="file">из файла zadanie-4.md</p>
+    <blockquote>
+      <p><b>Хочу:</b> своя проверка сайта, которая сама говорит ДА или НЕТ по каждому предикату.</p>
+      <p><b>Предикаты:</b></p>
+      <ol>
+        <li>В index.html заголовок страницы (title) точно «Блюда, которые я умею готовить».</li>
+        <li>В index.html минимум 5 кухонь.</li>
+        <li>В index.html у каждого из 20 блюд есть поле для заметки (ровно 20 полей).</li>
+      </ol>
+    </blockquote>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="box">
+    <h2>Возврат</h2>
+    <p class="file">из файла zapis-3.md</p>
+    <blockquote>
+      <p>«Сначала была ещё полоса флага Италии — по моей просьбе убрана.»</p>
+    </blockquote>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="box">
+    <h2>Поломка, которую поймала проверка</h2>
+    <p class="file">из файла zapis-4.md</p>
+    <blockquote>
+      <p><b>Красная строка:</b> <code>[ НЕТ ] предикат 3: блюд 20, полей для заметки 19</code></p>
+      <p><b>Зелёная строка:</b> <code>[ ДА ] предикат 3: блюд 20, полей для заметки 20 (нужно 20 и 20)</code></p>
+      <p><b>Что сломал ИИ:</b> удалил поле для заметки у одного блюда (risotto). Проверка указала на предикат 3, и <code>git diff</code> это подтвердил.</p>
+      <p><b>Я принял или вернул:</b> принял: проверка поймала поломку и снова стала зелёной после <code>git restore index.html</code>.</p>
+    </blockquote>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="box">
+    <h2>Как идёт моя работа</h2>
+    <ol>
+      <li>Я придумываю задачу самостоятельно, исходя из моего видения проекта.</li>
+      <li>Я пишу предикаты: объясняю, что ИИ надо делать, как своему сотруднику.</li>
+      <li>ИИ выполняет роль моего сотрудника, которым я руковожу.</li>
+      <li>Я проверяю каждый предикат глазами и через ./check.sh и сравниваю своё видение проекта с выполненной работой ИИ.</li>
+      <li>Работа уходит на GitHub и на сайт по ссылке, а там её оценивает мой преподаватель.</li>
+    </ol>
+  </div>
+</section>
+
+<nav>
+  <button id="prev" type="button" aria-label="Назад">←</button>
+  <span id="num"></span>
+  <button id="next" type="button" aria-label="Вперёд">→</button>
+</nav>
+
+<script>
+  // Показываем один слайд. Листаем кнопками, стрелками на клавиатуре и свайпом.
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+
+  function go(n) {
+    current = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    document.getElementById('num').textContent = (current + 1) + ' / ' + slides.length;
+    document.getElementById('prev').disabled = current === 0;
+    document.getElementById('next').disabled = current === slides.length - 1;
+  }
+
+  document.getElementById('prev').addEventListener('click', () => go(current - 1));
+  document.getElementById('next').addEventListener('click', () => go(current + 1));
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight') go(current + 1);
+    if (event.key === 'ArrowLeft') go(current - 1);
+  });
+
+  // Свайп: палец сдвинулся по горизонтали больше чем на 50 пикселей.
+  let startX = 0, startY = 0;
+  document.addEventListener('touchstart', event => {
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+  });
+  document.addEventListener('touchend', event => {
+    const dx = event.changedTouches[0].clientX - startX;
+    const dy = event.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(current + (dx < 0 ? 1 : -1));
+  });
+
+  go(0);
+</script>
+</body>
+</html>
