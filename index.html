@@ -5,35 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Блюда, которые я умею готовить</title>
 <style>
-  :root { --bg: #fbfbfa; --fg: #1a1a18; --dim: #6b6b66; --line: #e4e4e0; }
+  /* Чёрно-белая палитра: белый фон, чёрный текст, серые подписи и линии.
+     Цветными остаются только фото блюд, крестик и галочка. */
+  :root {
+    --bg: #ffffff; --card: #ffffff; --fg: #111111; --dim: #595959; --line: #dddddd;
+    --cross: #c0392b; --check: #2f7d32;
+  }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #16161a; --fg: #f0f0ee; --dim: #9a9a95; --line: #2e2e34; }
+    :root {
+      --bg: #111111; --card: #1a1a1a; --fg: #f2f2f2; --dim: #a8a8a8; --line: #333333;
+      --cross: #ef6b5b; --check: #6cbf6a;
+    }
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; padding: 48px 16px; background: var(--bg); color: var(--fg);
+    margin: 0; padding: 0 16px 48px; background: var(--bg); color: var(--fg);
     font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     display: flex; justify-content: center;
     overflow-wrap: break-word;
   }
-  main { max-width: 34rem; width: 100%; }
-  h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 .75rem; }
-  h3 { font-size: 1rem; margin: .75rem 0 .25rem; }
+  main { max-width: 36rem; width: 100%; }
+  h1, h3, .kitchen > summary, .overline, .footer { font-family: Georgia, "Times New Roman", serif; }
   p { margin: 0 0 1rem; }
   ul, ol { margin: 0 0 .5rem; padding-left: 1.4rem; }
   .dim { color: var(--dim); }
 
+  /* Шапка: подпись и заголовок по центру */
+  header { text-align: center; padding: 40px 0 16px; border-bottom: 1px solid var(--fg); margin-bottom: 20px; }
+  .overline { margin: 0 0 .25rem; color: var(--dim); font-style: italic; letter-spacing: .05em; }
+  h1 { font-size: 2rem; line-height: 1.2; font-weight: 400; margin: 0 0 .75rem; }
+  h3 {
+    font-size: .8rem; font-weight: 400; text-transform: uppercase; letter-spacing: .12em;
+    color: var(--dim); margin: .9rem 0 .25rem;
+  }
+
   /* Кухня — строка, по нажатию открывается список блюд */
-  .kitchen { border: 1px solid var(--line); border-radius: 10px; margin-top: 12px; }
-  .kitchen > summary { padding: 12px 16px; font-size: 1.15rem; font-weight: 600; cursor: pointer; }
+  .kitchen {
+    background: var(--card); border: 1px solid var(--line); border-radius: 4px;
+    margin-top: 12px; box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+  }
+  .kitchen > summary { padding: 14px 16px; font-size: 1.3rem; color: var(--fg); cursor: pointer; }
   .kitchen[open] > summary { border-bottom: 1px solid var(--line); }
   .dishes { padding: 4px 16px 8px; }
 
   /* Блюдо — по нажатию открывается рецепт */
-  .dish { border-bottom: 1px solid var(--line); }
+  .dish { border-bottom: 1px dashed var(--line); }
   .dish:last-child { border-bottom: none; }
   .dish > summary { padding: 10px 0; cursor: pointer; }
-  .recipe { padding: 0 0 12px 1rem; }
+  .recipe { padding: 0 0 12px 1rem; border-left: 2px solid var(--fg); margin-bottom: 12px; }
 
   /* Картинка блюда: квадрат 2.25em — уже самого короткого названия («Лобио») */
   .thumb {
@@ -44,17 +63,29 @@
   /* Крестик ✗ (красный) и галочка ✓ (зелёная) после названия */
   .mark {
     border: none; background: none; padding: 0 .25rem; cursor: pointer;
-    font: inherit; font-size: 1.2rem; font-weight: 700; color: #d32f2f;
+    font: inherit; font-size: 1.2rem; font-weight: 700; color: var(--cross);
   }
-  .mark.done { color: #2e7d32; }
+  .mark.done { color: var(--check); }
+
+  /* Заметки про блюдо */
+  .note {
+    display: block; width: 100%; padding: 8px 10px; resize: vertical;
+    font: inherit; color: var(--fg); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 4px;
+  }
+  .note:focus { outline: 2px solid var(--fg); outline-offset: 1px; }
+
+  .footer { text-align: center; margin-top: 32px; font-style: italic; color: var(--fg); font-size: 1.2rem; }
 </style>
 </head>
 <body>
 <main>
 
-  <h1>Блюда, которые я умею готовить</h1>
-
-  <p class="dim">Нажми на кухню, чтобы увидеть блюда. Нажми на блюдо, чтобы увидеть рецепт. Нажми на ✗, чтобы отметить блюдо галочкой.</p>
+  <header>
+    <p class="overline">Ricette di casa · домашние рецепты</p>
+    <h1>Блюда, которые я умею готовить</h1>
+    <p class="dim">Нажми на кухню, чтобы увидеть блюда. Нажми на блюдо, чтобы увидеть рецепт и заметки. Нажми на ✗, чтобы отметить блюдо галочкой.</p>
+  </header>
 
   <details class="kitchen">
     <summary>Итальянская кухня</summary>
@@ -78,6 +109,8 @@
             <li>Смешать яйца с тёртым сыром и перцем.</li>
             <li>Снять сковороду с огня, добавить пасту и яичную смесь, быстро перемешать.</li>
           </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="carbonara" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
@@ -99,6 +132,8 @@
             <li>Выложить кусочки моцареллы.</li>
             <li>Выпекать 10–12 минут, сверху положить базилик и сбрызнуть маслом.</li>
           </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="margarita" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
@@ -119,6 +154,8 @@
             <li>Мелко нарезать помидоры, смешать с базиликом, маслом и солью.</li>
             <li>Выложить помидоры на хлеб.</li>
           </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="bruschetta" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
@@ -140,6 +177,8 @@
             <li>Вливать горячий бульон по половнику, помешивая, пока рис не станет мягким.</li>
             <li>Добавить тёртый пармезан и кусочек масла, перемешать.</li>
           </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="risotto" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
@@ -168,6 +207,8 @@
             <li>Выкладывать ложкой на горячую сковороду с маслом.</li>
             <li>Жарить с двух сторон до золотистой корочки.</li>
           </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="draniki" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
@@ -189,6 +230,8 @@
             <li>Добавить сметану и немного воды, тушить 15 минут.</li>
             <li>Подавать с блинами, макая их в соус.</li>
           </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="machanka" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
@@ -210,6 +253,8 @@
             <li>Сделать из картофеля лепёшку, положить фарш, закрыть картофелем.</li>
             <li>Обжарить с двух сторон, затем довести под крышкой 10 минут.</li>
           </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="kolduny" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
@@ -231,6 +276,8 @@
             <li>Залить всё кефиром, посолить и перемешать.</li>
             <li>Охладить в холодильнике 30 минут.</li>
           </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="holodnik" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
@@ -259,6 +306,8 @@
             <li>Раскатать тесто, положить начинку в центр и защипнуть края.</li>
             <li>Раскатать в лепёшку и жарить на сухой сковороде под крышкой с двух сторон.</li>
           </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="hachapuri" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
@@ -280,6 +329,8 @@
             <li>Добавить тёртые помидоры и специи, тушить 30 минут.</li>
             <li>В конце добавить чеснок и кинзу.</li>
           </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="chahohbili" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
@@ -301,6 +352,8 @@
             <li>Добавить измельчённые орехи, чеснок и специи.</li>
             <li>Потушить 10 минут и посыпать кинзой.</li>
           </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="lobio" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
@@ -322,6 +375,8 @@
             <li>Добавить помидоры и тушить 20 минут.</li>
             <li>Добавить чеснок и зелень, дать постоять 10 минут.</li>
           </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="adjapsandali" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
@@ -350,6 +405,8 @@
             <li>Выложить полоски огурца и свернуть ролл.</li>
             <li>Нарезать мокрым ножом на 6–8 кусочков.</li>
           </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="kappamaki" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
@@ -371,6 +428,8 @@
             <li>Развести мисо-пасту в половнике горячей воды и влить в суп.</li>
             <li>Не кипятить, посыпать зелёным луком и подавать.</li>
           </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="miso" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
@@ -392,6 +451,8 @@
             <li>Обжарить курицу до готовности.</li>
             <li>Влить соус и уварить 2–3 минуты, посыпать кунжутом.</li>
           </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="teriyaki" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
@@ -412,6 +473,8 @@
             <li>Когда схватится, свернуть рулетом к краю.</li>
             <li>Налить следующий слой и снова свернуть, повторить до конца смеси.</li>
           </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="tamagoyaki" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
@@ -440,6 +503,8 @@
             <li>Добавить растопленное масло и дать тесту постоять 15 минут.</li>
             <li>Жарить тонкие блинчики на горячей сковороде.</li>
           </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="crepes" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
@@ -461,6 +526,8 @@
             <li>Влить бульон и варить 15 минут.</li>
             <li>Разлить по мискам, положить хлеб с сыром и запечь до расплавления сыра.</li>
           </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="onion-soup" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
@@ -482,6 +549,8 @@
             <li>Взбить яйца со сливками и залить начинку.</li>
             <li>Выпекать 35 минут при 180 °C.</li>
           </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="quiche" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
@@ -503,12 +572,15 @@
             <li>Полить маслом с чесноком и посыпать травами.</li>
             <li>Запекать 40 минут при 180 °C под фольгой.</li>
           </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="ratatouille" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
     </div>
   </details>
 
+  <p class="footer">Buon appetito!</p>
   <p class="dim">Фотографии блюд — из Wikimedia Commons.</p>
 
 </main>
@@ -534,6 +606,20 @@
       done = done.includes(id) ? done.filter(x => x !== id) : [...done, id];
       try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
       show(button);
+    });
+  });
+
+  // Заметки про блюда. Тоже хранятся в браузере (localStorage),
+  // сохраняются сами при каждом изменении текста.
+  const NOTES_KEY = 'zametki';
+  let notes = {};
+  try { notes = JSON.parse(localStorage.getItem(NOTES_KEY)) || {}; } catch (e) {}
+
+  document.querySelectorAll('.note').forEach(area => {
+    area.value = notes[area.dataset.id] || '';
+    area.addEventListener('input', () => {
+      notes[area.dataset.id] = area.value;
+      try { localStorage.setItem(NOTES_KEY, JSON.stringify(notes)); } catch (e) {}
     });
   });
 </script>
