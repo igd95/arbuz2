@@ -5,19 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Блюда, которые я умею готовить</title>
 <style>
-  /* Чёрно-белая палитра: белый фон, чёрный текст, серые подписи и линии.
-     Цветными остаются только фото блюд, крестик и галочка. */
+  /* Тёплая «кухонная» палитра: кремовый фон, терракотовые акценты. */
   :root {
-    --bg: #ffffff; --card: #ffffff; --fg: #111111; --dim: #595959; --line: #dddddd;
-    --cross: #c0392b; --check: #2f7d32;
+    --bg: #faf5ec; --card: #fffdf8; --fg: #2b2420; --dim: #75685c; --line: #eadfce;
+    --accent: #b5532f; --cross: #c0392b; --check: #2f7d32;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #111111; --card: #1a1a1a; --fg: #f2f2f2; --dim: #a8a8a8; --line: #333333;
-      --cross: #ef6b5b; --check: #6cbf6a;
+      --bg: #1c1714; --card: #26201b; --fg: #f3ebe1; --dim: #b3a596; --line: #3d3229;
+      --accent: #e08a63; --cross: #ef6b5b; --check: #6cbf6a;
     }
   }
   * { box-sizing: border-box; }
+
+  /* Фон: нарисованные ингредиенты (гриб, базилик, помидор, чеснок, перец чили,
+     долька лимона, оливка). Картинка SVG прямо в CSS, бледная и неподвижная. */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    opacity: .18;
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'><g transform='translate(25 30)'><path d='M27 30h16v22q-8 4-16 0z' fill='%23f1e3c8' stroke='%23b89a72' stroke-width='2'/><path d='M5 32Q35-6 65 32z' fill='%23c9875a' stroke='%238a5634' stroke-width='2'/><circle cx='25' cy='20' r='3' fill='%23f5e6cf'/><circle cx='42' cy='15' r='2.5' fill='%23f5e6cf'/><circle cx='50' cy='25' r='2' fill='%23f5e6cf'/></g><g transform='translate(150 20) rotate(15)' fill='%236aa84f' stroke='%233f7a2d' stroke-width='2'><path d='M20 0v70' fill='none'/><path d='M20 20C0 15-5 0 8-8C18 0 22 10 20 20z'/><path d='M20 35C40 30 45 15 32 7C22 15 18 25 20 35z'/><path d='M20 52C0 47-5 32 8 24C18 32 22 42 20 52z'/></g><g transform='translate(185 150)'><circle cx='18' cy='20' r='19' fill='%23d9483b' stroke='%239e2c22' stroke-width='2'/><path d='M18 2l4 6 7-2-4 6 6 3-8 1-5 5-5-5-8-1 6-3-4-6 7 2z' fill='%235e9b4a' stroke='%233f7a2d' stroke-width='1.5'/></g><g transform='translate(40 160)' stroke='%23b8a684' stroke-width='2'><path d='M20 0C10 15 0 20 0 35C0 48 40 48 40 35C40 20 30 15 20 0z' fill='%23f7f1e4'/><path d='M20 6C14 20 12 32 14 44M20 6C26 20 28 32 26 44' fill='none'/></g><g transform='translate(110 205) rotate(-20)'><path d='M0 10C20 20 45 18 60 4C58 18 40 32 15 26C6 24 1 18 0 10z' fill='%23c0392b' stroke='%238e2a20' stroke-width='2'/><path d='M0 10C-4 6-6 2-10 2' fill='none' stroke='%233f7a2d' stroke-width='3' stroke-linecap='round'/></g><g transform='translate(110 110)' stroke='%23d8ac2a' stroke-width='2'><circle cx='0' cy='0' r='17' fill='%23f6d55c'/><circle cx='0' cy='0' r='12' fill='%23fbe79a'/><path d='M0-12V12M-12 0H12M-8.5-8.5L8.5 8.5M8.5-8.5L-8.5 8.5' fill='none'/></g><g transform='translate(225 95)'><ellipse cx='0' cy='0' rx='8' ry='11' fill='%236b7a3a' stroke='%23454f22' stroke-width='2'/><ellipse cx='-2' cy='-4' rx='2' ry='3' fill='%239aa865'/></g><g transform='translate(15 110) rotate(-35)' fill='%236aa84f' stroke='%233f7a2d' stroke-width='2'><path d='M0 0C12-12 30-10 36 0C30 10 12 12 0 0z'/><path d='M0 0H34' fill='none'/></g></svg>");
+  }
+  @media (prefers-color-scheme: dark) { body::before { opacity: .10; } }
   body {
     margin: 0; padding: 0 16px 48px; background: var(--bg); color: var(--fg);
     font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -31,8 +39,8 @@
   .dim { color: var(--dim); }
 
   /* Шапка: подпись и заголовок по центру */
-  header { text-align: center; padding: 40px 0 16px; border-bottom: 1px solid var(--fg); margin-bottom: 20px; }
-  .overline { margin: 0 0 .25rem; color: var(--dim); font-style: italic; letter-spacing: .05em; }
+  header { text-align: center; padding: 40px 0 20px; border-bottom: 2px solid var(--accent); margin-bottom: 20px; }
+  .overline { margin: 0 0 .25rem; color: var(--accent); font-style: italic; letter-spacing: .05em; }
   h1 { font-size: 2rem; line-height: 1.2; font-weight: 400; margin: 0 0 .75rem; }
   h3 {
     font-size: .8rem; font-weight: 400; text-transform: uppercase; letter-spacing: .12em;
@@ -41,10 +49,10 @@
 
   /* Кухня — строка, по нажатию открывается список блюд */
   .kitchen {
-    background: var(--card); border: 1px solid var(--line); border-radius: 4px;
-    margin-top: 12px; box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 8px; margin-top: 14px; box-shadow: 0 2px 8px rgba(80, 50, 20, .08);
   }
-  .kitchen > summary { padding: 14px 16px; font-size: 1.3rem; color: var(--fg); cursor: pointer; }
+  .kitchen > summary { padding: 14px 16px; font-size: 1.3rem; color: var(--accent); cursor: pointer; }
   .kitchen[open] > summary { border-bottom: 1px solid var(--line); }
   .dishes { padding: 4px 16px 8px; }
 
@@ -52,7 +60,7 @@
   .dish { border-bottom: 1px dashed var(--line); }
   .dish:last-child { border-bottom: none; }
   .dish > summary { padding: 10px 0; cursor: pointer; }
-  .recipe { padding: 0 0 12px 1rem; border-left: 2px solid var(--fg); margin-bottom: 12px; }
+  .recipe { padding: 0 0 12px 1rem; border-left: 2px solid var(--accent); margin-bottom: 12px; }
 
   /* Картинка блюда: квадрат 2.25em — уже самого короткого названия («Лобио») */
   .thumb {
@@ -73,9 +81,15 @@
     font: inherit; color: var(--fg); background: var(--bg);
     border: 1px solid var(--line); border-radius: 4px;
   }
-  .note:focus { outline: 2px solid var(--fg); outline-offset: 1px; }
+  .note:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
-  .footer { text-align: center; margin-top: 32px; font-style: italic; color: var(--fg); font-size: 1.2rem; }
+  /* Счётчик приготовленных блюд */
+  .counter {
+    display: inline-block; margin: .5rem 0 0; padding: 6px 16px; border-radius: 999px;
+    background: var(--accent); color: var(--card); font-weight: 600;
+  }
+
+  .footer { text-align: center; margin-top: 32px; font-style: italic; color: var(--accent); font-size: 1.2rem; }
 </style>
 </head>
 <body>
@@ -85,6 +99,7 @@
     <p class="overline">Ricette di casa · домашние рецепты</p>
     <h1>Блюда, которые я умею готовить</h1>
     <p class="dim">Нажми на кухню, чтобы увидеть блюда. Нажми на блюдо, чтобы увидеть рецепт и заметки. Нажми на ✗, чтобы отметить блюдо галочкой.</p>
+    <p class="counter">Приготовлено: <span id="count">0</span> из <span id="total">28</span></p>
   </header>
 
   <details class="kitchen">
@@ -178,7 +193,6 @@
             <li>Добавить тёртый пармезан и кусочек масла, перемешать.</li>
           </ol>
           <h3>Заметки</h3>
-          <textarea class="note" data-id="risotto" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
         </div>
       </details>
 
@@ -580,8 +594,203 @@
     </div>
   </details>
 
+  <details class="kitchen">
+    <summary>Испанская кухня</summary>
+    <div class="dishes">
+
+      <details class="dish">
+        <summary><img class="thumb" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/01_Paella_Valenciana_original.jpg/120px-01_Paella_Valenciana_original.jpg" alt="" loading="lazy"> Паэлья <button class="mark" type="button" data-id="paella" aria-label="Умею готовить">✗</button></summary>
+        <div class="recipe">
+          <h3>Ингредиенты</h3>
+          <ul>
+            <li>Рис круглый — 300 г</li>
+            <li>Курица — 300 г</li>
+            <li>Креветки — 200 г</li>
+            <li>Стручковая фасоль — 100 г</li>
+            <li>Шафран или куркума, соль, оливковое масло</li>
+          </ul>
+          <h3>Шаги</h3>
+          <ol>
+            <li>Обжарить курицу в широкой сковороде на оливковом масле.</li>
+            <li>Добавить фасоль, затем рис и шафран, перемешать.</li>
+            <li>Залить горячей водой (вдвое больше риса), не мешать.</li>
+            <li>Через 15 минут выложить креветки и готовить ещё 5 минут.</li>
+          </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="paella" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
+        </div>
+      </details>
+
+      <details class="dish">
+        <summary><img class="thumb" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Gazpacho_Malague%C3%B1o_con_su_%E2%80%9Cpica%C3%ADto%E2%80%9D_-_Moreno%2C_Playa_Burriana_%28cropped%29.jpg/120px-Gazpacho_Malague%C3%B1o_con_su_%E2%80%9Cpica%C3%ADto%E2%80%9D_-_Moreno%2C_Playa_Burriana_%28cropped%29.jpg" alt="" loading="lazy"> Гаспачо <button class="mark" type="button" data-id="gazpacho" aria-label="Умею готовить">✗</button></summary>
+        <div class="recipe">
+          <h3>Ингредиенты</h3>
+          <ul>
+            <li>Спелые помидоры — 1 кг</li>
+            <li>Огурец — 1 шт.</li>
+            <li>Сладкий перец — 1 шт.</li>
+            <li>Чеснок — 1 зубчик</li>
+            <li>Оливковое масло, уксус, соль</li>
+          </ul>
+          <h3>Шаги</h3>
+          <ol>
+            <li>Нарезать овощи крупными кусками.</li>
+            <li>Взбить всё в блендере с маслом, уксусом и солью.</li>
+            <li>Убрать в холодильник минимум на 2 часа.</li>
+            <li>Подавать холодным.</li>
+          </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="gazpacho" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
+        </div>
+      </details>
+
+      <details class="dish">
+        <summary><img class="thumb" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Tortilla_de_patata_-_San_Sebasti%C3%A1n.jpg/120px-Tortilla_de_patata_-_San_Sebasti%C3%A1n.jpg" alt="" loading="lazy"> Тортилья с картошкой <button class="mark" type="button" data-id="tortilla" aria-label="Умею готовить">✗</button></summary>
+        <div class="recipe">
+          <h3>Ингредиенты</h3>
+          <ul>
+            <li>Картошка — 4 шт.</li>
+            <li>Яйца — 5 шт.</li>
+            <li>Лук — 1 шт.</li>
+            <li>Оливковое масло, соль</li>
+          </ul>
+          <h3>Шаги</h3>
+          <ol>
+            <li>Нарезать картошку и лук тонкими ломтиками.</li>
+            <li>Тушить их на масле до мягкости, 15–20 минут.</li>
+            <li>Смешать с взбитыми яйцами и солью.</li>
+            <li>Жарить на сковороде, перевернуть с помощью тарелки и дожарить.</li>
+          </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="tortilla" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
+        </div>
+      </details>
+
+      <details class="dish">
+        <summary><img class="thumb" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Chocolate_con_churros_%2827343655726%29.jpg/120px-Chocolate_con_churros_%2827343655726%29.jpg" alt="" loading="lazy"> Чуррос <button class="mark" type="button" data-id="churros" aria-label="Умею готовить">✗</button></summary>
+        <div class="recipe">
+          <h3>Ингредиенты</h3>
+          <ul>
+            <li>Мука — 150 г</li>
+            <li>Вода — 250 мл</li>
+            <li>Щепотка соли</li>
+            <li>Масло для жарки</li>
+            <li>Сахар и корица для посыпки</li>
+          </ul>
+          <h3>Шаги</h3>
+          <ol>
+            <li>Вскипятить воду с солью, всыпать муку и быстро размешать.</li>
+            <li>Переложить тесто в кондитерский мешок со звёздочкой.</li>
+            <li>Выдавливать полоски в горячее масло и жарить до золотистого цвета.</li>
+            <li>Обвалять в сахаре с корицей.</li>
+          </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="churros" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
+        </div>
+      </details>
+
+    </div>
+  </details>
+
+  <details class="kitchen">
+    <summary>Греческая кухня</summary>
+    <div class="dishes">
+
+      <details class="dish">
+        <summary><img class="thumb" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Greece_Food_Horiatiki.JPG/120px-Greece_Food_Horiatiki.JPG" alt="" loading="lazy"> Греческий салат <button class="mark" type="button" data-id="horiatiki" aria-label="Умею готовить">✗</button></summary>
+        <div class="recipe">
+          <h3>Ингредиенты</h3>
+          <ul>
+            <li>Помидоры — 3 шт.</li>
+            <li>Огурец — 1 шт.</li>
+            <li>Красный лук — ½ шт.</li>
+            <li>Сыр фета — 150 г</li>
+            <li>Оливки, орегано, оливковое масло</li>
+          </ul>
+          <h3>Шаги</h3>
+          <ol>
+            <li>Крупно нарезать помидоры и огурец.</li>
+            <li>Добавить кольца лука и оливки.</li>
+            <li>Сверху положить кусок феты.</li>
+            <li>Посыпать орегано и полить маслом.</li>
+          </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="horiatiki" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
+        </div>
+      </details>
+
+      <details class="dish">
+        <summary><img class="thumb" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/MussakasMeMelitsanesKePatates01.JPG/120px-MussakasMeMelitsanesKePatates01.JPG" alt="" loading="lazy"> Мусака <button class="mark" type="button" data-id="moussaka" aria-label="Умею готовить">✗</button></summary>
+        <div class="recipe">
+          <h3>Ингредиенты</h3>
+          <ul>
+            <li>Баклажаны — 2 шт.</li>
+            <li>Фарш — 400 г</li>
+            <li>Помидоры — 2 шт.</li>
+            <li>Молоко — 500 мл, мука — 2 ст. л., масло — 50 г</li>
+            <li>Сыр, соль, корица</li>
+          </ul>
+          <h3>Шаги</h3>
+          <ol>
+            <li>Нарезать баклажаны кружками и обжарить.</li>
+            <li>Потушить фарш с тёртыми помидорами и щепоткой корицы.</li>
+            <li>Сварить соус бешамель из масла, муки и молока.</li>
+            <li>Выложить слоями баклажаны и фарш, залить соусом, посыпать сыром и запекать 40 минут при 180 °C.</li>
+          </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="moussaka" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
+        </div>
+      </details>
+
+      <details class="dish">
+        <summary><img class="thumb" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CF%8C_%CE%A3%CE%BF%CF%85%CE%B2%CE%BB%CE%AC%CE%BA%CE%B9_-_panoramio.jpg/120px-%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CF%8C_%CE%A3%CE%BF%CF%85%CE%B2%CE%BB%CE%AC%CE%BA%CE%B9_-_panoramio.jpg" alt="" loading="lazy"> Сувлаки <button class="mark" type="button" data-id="souvlaki" aria-label="Умею готовить">✗</button></summary>
+        <div class="recipe">
+          <h3>Ингредиенты</h3>
+          <ul>
+            <li>Свинина или курица — 500 г</li>
+            <li>Лимон — 1 шт.</li>
+            <li>Чеснок — 2 зубчика</li>
+            <li>Оливковое масло, орегано, соль</li>
+            <li>Деревянные шпажки</li>
+          </ul>
+          <h3>Шаги</h3>
+          <ol>
+            <li>Нарезать мясо кубиками.</li>
+            <li>Замариновать в масле с лимонным соком, чесноком и орегано на час.</li>
+            <li>Нанизать на шпажки.</li>
+            <li>Жарить на гриле или сковороде по 3–4 минуты с каждой стороны.</li>
+          </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="souvlaki" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
+        </div>
+      </details>
+
+      <details class="dish">
+        <summary><img class="thumb" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Cacik-1.jpg/120px-Cacik-1.jpg" alt="" loading="lazy"> Цацики <button class="mark" type="button" data-id="tzatziki" aria-label="Умею готовить">✗</button></summary>
+        <div class="recipe">
+          <h3>Ингредиенты</h3>
+          <ul>
+            <li>Густой йогурт — 300 г</li>
+            <li>Огурец — 1 шт.</li>
+            <li>Чеснок — 1 зубчик</li>
+            <li>Укроп, оливковое масло, соль</li>
+          </ul>
+          <h3>Шаги</h3>
+          <ol>
+            <li>Натереть огурец и отжать лишний сок.</li>
+            <li>Смешать с йогуртом, тёртым чесноком и солью.</li>
+            <li>Добавить рубленый укроп и ложку масла.</li>
+            <li>Подержать в холодильнике 30 минут.</li>
+          </ol>
+          <h3>Заметки</h3>
+          <textarea class="note" data-id="tzatziki" rows="3" placeholder="Например: в следующий раз добавить больше сыра"></textarea>
+        </div>
+      </details>
+
+    </div>
+  </details>
+
   <p class="footer">Buon appetito!</p>
-  <p class="dim">Фотографии блюд — из Wikimedia Commons.</p>
 
 </main>
 
@@ -598,6 +807,15 @@
     button.classList.toggle('done', isDone);
   }
 
+  // Счётчик: сколько блюд отмечено галочкой ✓ из всех блюд на странице.
+  const buttons = document.querySelectorAll('.mark');
+  function count() {
+    const ids = [...buttons].map(b => b.dataset.id);
+    document.getElementById('count').textContent = done.filter(id => ids.includes(id)).length;
+    document.getElementById('total').textContent = buttons.length;
+  }
+  count();
+
   document.querySelectorAll('.mark').forEach(button => {
     show(button);
     button.addEventListener('click', event => {
@@ -606,6 +824,7 @@
       done = done.includes(id) ? done.filter(x => x !== id) : [...done, id];
       try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
       show(button);
+      count();
     });
   });
 

@@ -107,13 +107,13 @@ else
   bad "предикат 2: кухонь только $KITCHENS" "нужно минимум 5 блоков <details class=\"kitchen\">"
 fi
 
-# Предикат 3: 20 блюд и ровно 20 полей для заметки.
+# Предикат 3: 28 блюд и ровно 28 полей для заметки.
 DISHES=$(count "$TEXT" 'class="dish"')
 NOTES=$(count "$TEXT" '<textarea class="note"')
-if [ "$DISHES" -eq 20 ] && [ "$NOTES" -eq 20 ]; then
-  ok "предикат 3: блюд $DISHES, полей для заметки $NOTES (нужно 20 и 20)"
+if [ "$DISHES" -eq 28 ] && [ "$NOTES" -eq 28 ]; then
+  ok "предикат 3: блюд $DISHES, полей для заметки $NOTES (нужно 28 и 28)"
 else
-  bad "предикат 3: блюд $DISHES, полей для заметки $NOTES" "нужно 20 блюд и ровно 20 <textarea class=\"note\">"
+  bad "предикат 3: блюд $DISHES, полей для заметки $NOTES" "нужно 28 блюд и ровно 28 <textarea class=\"note\">"
 fi
 
 echo "  ----------------------------------------------"
